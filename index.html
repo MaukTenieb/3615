@@ -623,7 +623,7 @@ html.ike-on [data-ike-layout="narrow"] .crt canvas, html.ike-on [data-ike-layout
   'use strict';
   var lang = 'en';
   try {
-    lang = localStorage.getItem('ik.lang') || 'en';  /* une seule clé de langue, anglais par défaut */
+    lang = localStorage.getItem('ik.lang') || (/^fr/i.test(navigator.language || '') ? 'fr' : 'en');  /* 22 nov. 2026 (Mauk Tenieb) : anglais par défaut, français si le navigateur est en français */  /* une seule clé de langue, anglais par défaut */
   } catch (e) { /* rien */ }
   if (lang !== 'en') lang = 'fr';
   try { document.documentElement.lang = lang; } catch (e) { /* rien */ }
