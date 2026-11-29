@@ -13353,7 +13353,8 @@ window.KORHOGO_FAUNA = [
       /* 3615 KOINS, 3615koins, 36 15 Koins… : spaces and capitals do not matter */
       var m = norm(raw).toUpperCase().replace(/^\s*[\d ]+/, function (d) { return d.replace(/ /g, '') + ' '; }).match(/^\s*(\d{4,10})\s*(.*)$/);
       if (!m) { UI.message(this, L('Tapez un numéro, par exemple 3615.', 'Type a number, for example 3615.'), true); return; }
-      var num = m[1], code = m[2].trim();
+      /* 29 nov. 2026 : le champ montre déjà 3615 ; « 3615korhogo » tapé par-dessus (Post-it du Desk) compose 36153615 : le doublon vaut 3615 */
+      var num = m[1].replace(/^(3615)+$/, '3615'), code = m[2].trim();
       this.lastNumber = raw.trim();
       this.kqHold = false;
       this.state = 'dialing';
